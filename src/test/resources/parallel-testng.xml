@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Backend Automation Parallel Suite" 
+       parallel="methods" 
+       thread-count="10" 
+       data-provider-thread-count="5"
+       verbose="2"
+       preserve-order="false">
+    
+    <parameter name="environment" value="dev"/>
+    <parameter name="parallelExecution" value="true"/>
+    
+    <listeners>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+        <listener class-name="com.automation.base.TestListener"/>
+    </listeners>
+    
+    <!-- Smoke Tests - High Priority, Parallel at Method Level -->
+    <test name="Smoke Tests - Parallel Methods" 
+          parallel="methods" 
+          thread-count="5"
+          preserve-order="false">
+        <parameter name="testType" value="smoke"/>
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.automation.integration.UserApiTests">
+                <methods>
+                    <include name="testUserAuthentication"/>
+                    <include name="testGetUserById"/>
+                </methods>
+            </class>
+            <class name="com.automation.integration.ApiChainingTests">
+                <methods>
+                    <include name="testCompleteUserRegistrationWorkflow"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    
+    <!-- Integration Tests - Parallel at Class Level -->
+    <test name="Integration Tests - Parallel Classes" 
+          parallel="classes" 
+          thread-count="3"
+          preserve-order="false">
+        <parameter name="testType" value="integration"/>
+        <groups>
+            <run>
+                <include name="integration"/>
+                <include name="chaining"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.automation.integration.UserApiTests"/>
+            <class name="com.automation.integration.ProductApiTests"/>
+            <class name="com.automation.integration.ApiChainingTests"/>
+        </classes>
+    </test>
+    
+    <!-- Regression Tests - Parallel at Test Level -->
+    <test name="Regression Tests - Parallel Tests" 
+          parallel="tests" 
+          thread-count="2"
+          preserve-order="false">
+        <parameter name="testType" value="regression"/>
+        <groups>
+            <run>
+                <include name="regression"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.automation.integration.UserApiTests"/>
+            <class name="com.automation.integration.ProductApiTests"/>
+            <class name="com.automation.integration.OrderApiTests"/>
+            <class name="com.automation.integration.ApiChainingTests"/>
+            <class name="com.automation.integration.DatabaseValidationTests"/>
+        </classes>
+    </test>
+    
+    <!-- Database Tests - Sequential (due to data dependencies) -->
+    <test name="Database Validation Tests - Sequential" 
+          parallel="none" 
+          preserve-order="true">
+        <parameter name="testType" value="database"/>
+        <groups>
+            <run>
+                <include name="database"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.automation.integration.DatabaseValidationTests"/>
+        </classes>
+    </test>
+    
+    <!-- Mock Tests - Parallel at Method Level -->
+    <test name="Mock Tests - Parallel Methods" 
+          parallel="methods" 
+          thread-count="3"
+          preserve-order="false">
+        <parameter name="testType" value="mocking"/>
+        <groups>
+            <run>
+                <include name="mocking"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.automation.integration.MockingTests"/>
+        </classes>
+    </test>
+    
+</suite>

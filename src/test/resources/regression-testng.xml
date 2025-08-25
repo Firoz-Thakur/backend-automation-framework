@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Regression Test Suite" 
+       parallel="methods" 
+       thread-count="8" 
+       data-provider-thread-count="4"
+       verbose="2"
+       preserve-order="false">
+    
+    <parameter name="environment" value="qa"/>
+    <parameter name="parallelExecution" value="true"/>
+    <parameter name="testType" value="regression"/>
+    
+    <listeners>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+        <listener class-name="com.automation.base.TestListener"/>
+    </listeners>
+    
+    <test name="API Regression Tests" 
+          parallel="methods" 
+          thread-count="8"
+          preserve-order="false">
+        <groups>
+            <run>
+                <include name="regression"/>
+                <include name="user"/>
+                <include name="product"/>
+                <include name="order"/>
+                <include name="integration"/>
+            </run>
+        </groups>
+        <packages>
+            <package name="com.automation.integration.*"/>
+        </packages>
+    </test>
+    
+</suite>

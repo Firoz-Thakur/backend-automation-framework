@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: backend-automation
+  labels:
+    name: backend-automation
+    environment: testing
+    purpose: api-automation-testing

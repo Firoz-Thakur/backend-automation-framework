@@ -1,0 +1,231 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: automation-smoke-tests
+  namespace: backend-automation
+  labels:
+    app: backend-automation
+    component: smoke-tests
+    test-type: smoke
+spec:
+  ttlSecondsAfterFinished: 3600  # Clean up after 1 hour
+  backoffLimit: 2
+  template:
+    metadata:
+      labels:
+        app: backend-automation
+        component: smoke-tests
+        test-type: smoke
+    spec:
+      serviceAccountName: automation-service-account
+      restartPolicy: Never
+      initContainers:
+      - name: wait-for-services
+        image: busybox:1.35
+        command: ['sh', '-c']
+        args:
+        - |
+          echo "Waiting for services to be ready..."
+          until nc -z postgres-service 5432; do
+            echo "Waiting for PostgreSQL..."
+            sleep 2
+          done
+          until nc -z test-api-service 1080; do
+            echo "Waiting for Test API..."
+            sleep 2
+          done
+          echo "All services are ready!"
+      containers:
+      - name: smoke-tests
+        image: backend-automation-framework:latest
+        command: ["/entrypoint.sh", "smoke"]
+        env:
+        - name: DB_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: automation-config
+              key: DB_HOST
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: automation-secrets
+              key: DB_PASSWORD
+        - name: TEST_ENVIRONMENT
+          value: "kubernetes"
+        - name: TEST_TYPE
+          value: "smoke"
+        volumeMounts:
+        - name: reports-volume
+          mountPath: /app/reports
+        - name: config-volume
+          mountPath: /app/config
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "250m"
+          limits:
+            memory: "1Gi"
+            cpu: "500m"
+      volumes:
+      - name: reports-volume
+        persistentVolumeClaim:
+          claimName: reports-pvc
+      - name: config-volume
+        configMap:
+          name: automation-config
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: automation-regression-tests
+  namespace: backend-automation
+  labels:
+    app: backend-automation
+    component: regression-tests
+    test-type: regression
+spec:
+  ttlSecondsAfterFinished: 7200  # Clean up after 2 hours
+  backoffLimit: 1
+  template:
+    metadata:
+      labels:
+        app: backend-automation
+        component: regression-tests
+        test-type: regression
+    spec:
+      serviceAccountName: automation-service-account
+      restartPolicy: Never
+      initContainers:
+      - name: wait-for-services
+        image: busybox:1.35
+        command: ['sh', '-c']
+        args:
+        - |
+          echo "Waiting for services to be ready..."
+          until nc -z postgres-service 5432; do
+            echo "Waiting for PostgreSQL..."
+            sleep 2
+          done
+          until nc -z test-api-service 1080; do
+            echo "Waiting for Test API..."
+            sleep 2
+          done
+          echo "All services are ready!"
+      containers:
+      - name: regression-tests
+        image: backend-automation-framework:latest
+        command: ["/entrypoint.sh", "regression"]
+        env:
+        - name: DB_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: automation-config
+              key: DB_HOST
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: automation-secrets
+              key: DB_PASSWORD
+        - name: TEST_ENVIRONMENT
+          value: "kubernetes"
+        - name: TEST_TYPE
+          value: "regression"
+        - name: TEST_THREAD_COUNT
+          value: "3"
+        volumeMounts:
+        - name: reports-volume
+          mountPath: /app/reports
+        - name: config-volume
+          mountPath: /app/config
+        resources:
+          requests:
+            memory: "1Gi"
+            cpu: "500m"
+          limits:
+            memory: "2Gi"
+            cpu: "1000m"
+      volumes:
+      - name: reports-volume
+        persistentVolumeClaim:
+          claimName: reports-pvc
+      - name: config-volume
+        configMap:
+          name: automation-config
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: automation-scheduled-tests
+  namespace: backend-automation
+  labels:
+    app: backend-automation
+    component: scheduled-tests
+spec:
+  schedule: "0 2 * * *"  # Run daily at 2 AM
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      ttlSecondsAfterFinished: 86400  # Clean up after 24 hours
+      template:
+        metadata:
+          labels:
+            app: backend-automation
+            component: scheduled-tests
+        spec:
+          serviceAccountName: automation-service-account
+          restartPolicy: Never
+          initContainers:
+          - name: wait-for-services
+            image: busybox:1.35
+            command: ['sh', '-c']
+            args:
+            - |
+              echo "Waiting for services to be ready..."
+              until nc -z postgres-service 5432; do
+                echo "Waiting for PostgreSQL..."
+                sleep 2
+              done
+              until nc -z test-api-service 1080; do
+                echo "Waiting for Test API..."
+                sleep 2
+              done
+              echo "All services are ready!"
+          containers:
+          - name: scheduled-tests
+            image: backend-automation-framework:latest
+            command: ["/entrypoint.sh", "regression"]
+            env:
+            - name: DB_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: automation-config
+                  key: DB_HOST
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: automation-secrets
+                  key: DB_PASSWORD
+            - name: TEST_ENVIRONMENT
+              value: "kubernetes"
+            - name: TEST_TYPE
+              value: "scheduled"
+            volumeMounts:
+            - name: reports-volume
+              mountPath: /app/reports
+            - name: config-volume
+              mountPath: /app/config
+            resources:
+              requests:
+                memory: "1Gi"
+                cpu: "500m"
+              limits:
+                memory: "2Gi"
+                cpu: "1000m"
+          volumes:
+          - name: reports-volume
+            persistentVolumeClaim:
+              claimName: reports-pvc
+          - name: config-volume
+            configMap:
+              name: automation-config

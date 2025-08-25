@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extentreports>
+    <configuration>
+        <!-- Report theme: STANDARD or DARK -->
+        <theme>STANDARD</theme>
+        
+        <!-- Report name -->
+        <reportName>Backend Automation Test Report</reportName>
+        
+        <!-- Document title -->
+        <documentTitle>API Test Execution Report</documentTitle>
+        
+        <!-- Encoding -->
+        <encoding>UTF-8</encoding>
+        
+        <!-- Protocol for file access -->
+        <protocol>https</protocol>
+        
+        <!-- Time stamp format -->
+        <timeStampFormat>MMM dd, yyyy HH:mm:ss</timeStampFormat>
+        
+        <!-- Report thumbnails -->
+        <thumbnails>true</thumbnails>
+        
+        <!-- Timeline enabled -->
+        <timeline>true</timeline>
+        
+        <!-- Scripts -->
+        <scripts>
+            <![CDATA[
+                $(document).ready(function() {
+                    $('.collapsible').collapsible();
+                    
+                    // Add custom functionality
+                    $('.test-detail').hover(
+                        function() { $(this).addClass('highlight'); },
+                        function() { $(this).removeClass('highlight'); }
+                    );
+                    
+                    // Auto-refresh functionality
+                    if (typeof autoRefresh !== 'undefined' && autoRefresh) {
+                        setInterval(function() {
+                            location.reload();
+                        }, 30000); // Refresh every 30 seconds
+                    }
+                });
+            ]]>
+        </scripts>
+        
+        <!-- Custom CSS -->
+        <styles>
+            <![CDATA[
+                .test-item {
+                    margin-bottom: 10px;
+                    border-radius: 5px;
+                    padding: 10px;
+                }
+                
+                .test-item.pass {
+                    background-color: #f4f7f5;
+                    border-left: 4px solid #28a745;
+                }
+                
+                .test-item.fail {
+                    background-color: #fdf7f7;
+                    border-left: 4px solid #dc3545;
+                }
+                
+                .test-item.skip {
+                    background-color: #fff9f0;
+                    border-left: 4px solid #ffc107;
+                }
+                
+                .highlight {
+                    background-color: #e9ecef !important;
+                }
+                
+                .api-request {
+                    background-color: #e8f4f8;
+                    padding: 10px;
+                    border-radius: 4px;
+                    margin: 5px 0;
+                    font-family: monospace;
+                }
+                
+                .api-response {
+                    background-color: #f8f9fa;
+                    padding: 10px;
+                    border-radius: 4px;
+                    margin: 5px 0;
+                    font-family: monospace;
+                }
+                
+                .db-query {
+                    background-color: #fff3cd;
+                    padding: 10px;
+                    border-radius: 4px;
+                    margin: 5px 0;
+                    font-family: monospace;
+                }
+                
+                .step-info {
+                    background-color: #d1ecf1;
+                    padding: 8px;
+                    border-radius: 4px;
+                    margin: 3px 0;
+                    border-left: 3px solid #17a2b8;
+                }
+                
+                .navbar-brand {
+                    font-weight: bold;
+                    color: #007bff !important;
+                }
+                
+                .extent-table {
+                    border-collapse: collapse;
+                    width: 100%;
+                }
+                
+                .extent-table th,
+                .extent-table td {
+                    border: 1px solid #ddd;
+                    padding: 8px;
+                    text-align: left;
+                }
+                
+                .extent-table th {
+                    background-color: #f2f2f2;
+                    font-weight: bold;
+                }
+                
+                .test-categories {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 5px;
+                }
+                
+                .category-tag {
+                    background-color: #007bff;
+                    color: white;
+                    padding: 2px 8px;
+                    border-radius: 12px;
+                    font-size: 12px;
+                }
+                
+                .author-info {
+                    color: #6c757d;
+                    font-size: 14px;
+                    margin-top: 5px;
+                }
+                
+                .device-info {
+                    background-color: #e9ecef;
+                    padding: 2px 6px;
+                    border-radius: 4px;
+                    font-size: 12px;
+                    display: inline-block;
+                    margin-top: 5px;
+                }
+                
+                .execution-time {
+                    font-weight: bold;
+                    color: #495057;
+                }
+                
+                .status-icon {
+                    font-size: 18px;
+                    margin-right: 5px;
+                }
+                
+                .pass-icon {
+                    color: #28a745;
+                }
+                
+                .fail-icon {
+                    color: #dc3545;
+                }
+                
+                .skip-icon {
+                    color: #ffc107;
+                }
+                
+                .warning-icon {
+                    color: #fd7e14;
+                }
+                
+                .info-icon {
+                    color: #17a2b8;
+                }
+            ]]>
+        </styles>
+    </configuration>
+</extentreports>

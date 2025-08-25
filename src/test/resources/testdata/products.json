@@ -1,0 +1,107 @@
+[
+  {
+    "name": "MacBook Pro",
+    "description": "Apple MacBook Pro with M2 chip",
+    "price": 1999.99,
+    "currency": "USD",
+    "brand": "Apple",
+    "sku": "MBP-M2-13",
+    "stockQuantity": 25,
+    "isAvailable": true,
+    "category": {
+      "name": "Laptops",
+      "parentId": 1
+    },
+    "tags": ["laptop", "apple", "premium", "work"],
+    "specifications": [
+      {"name": "Processor", "value": "Apple M2", "unit": null},
+      {"name": "RAM", "value": "16", "unit": "GB"},
+      {"name": "Storage", "value": "512", "unit": "GB"},
+      {"name": "Screen", "value": "13.3", "unit": "inch"}
+    ]
+  },
+  {
+    "name": "iPhone 15 Pro",
+    "description": "Latest iPhone with advanced camera system",
+    "price": 999.99,
+    "currency": "USD",
+    "brand": "Apple",
+    "sku": "IPH-15-PRO",
+    "stockQuantity": 50,
+    "isAvailable": true,
+    "category": {
+      "name": "Smartphones",
+      "parentId": 2
+    },
+    "tags": ["smartphone", "apple", "5g", "camera"],
+    "specifications": [
+      {"name": "Display", "value": "6.1", "unit": "inch"},
+      {"name": "Storage", "value": "128", "unit": "GB"},
+      {"name": "Camera", "value": "48", "unit": "MP"},
+      {"name": "Battery", "value": "3279", "unit": "mAh"}
+    ]
+  },
+  {
+    "name": "Dell XPS 13",
+    "description": "Ultrabook with Intel processor",
+    "price": 1299.99,
+    "currency": "USD",
+    "brand": "Dell",
+    "sku": "DELL-XPS-13",
+    "stockQuantity": 15,
+    "isAvailable": true,
+    "category": {
+      "name": "Laptops",
+      "parentId": 1
+    },
+    "tags": ["laptop", "dell", "ultrabook", "business"],
+    "specifications": [
+      {"name": "Processor", "value": "Intel i7", "unit": null},
+      {"name": "RAM", "value": "16", "unit": "GB"},
+      {"name": "Storage", "value": "512", "unit": "GB SSD"},
+      {"name": "Weight", "value": "1.2", "unit": "kg"}
+    ]
+  },
+  {
+    "name": "Samsung Galaxy S24",
+    "description": "Android smartphone with AI features",
+    "price": 799.99,
+    "currency": "USD",
+    "brand": "Samsung",
+    "sku": "SAM-S24",
+    "stockQuantity": 30,
+    "isAvailable": true,
+    "category": {
+      "name": "Smartphones",
+      "parentId": 2
+    },
+    "tags": ["smartphone", "samsung", "android", "ai"],
+    "specifications": [
+      {"name": "Display", "value": "6.2", "unit": "inch"},
+      {"name": "Storage", "value": "256", "unit": "GB"},
+      {"name": "RAM", "value": "8", "unit": "GB"},
+      {"name": "Camera", "value": "50", "unit": "MP"}
+    ]
+  },
+  {
+    "name": "Programming Book",
+    "description": "Complete guide to Java programming",
+    "price": 49.99,
+    "currency": "USD",
+    "brand": "TechBooks",
+    "sku": "BOOK-JAVA-01",
+    "stockQuantity": 100,
+    "isAvailable": true,
+    "category": {
+      "name": "Books",
+      "parentId": 3
+    },
+    "tags": ["book", "programming", "java", "education"],
+    "specifications": [
+      {"name": "Pages", "value": "600", "unit": null},
+      {"name": "Edition", "value": "3rd", "unit": null},
+      {"name": "Language", "value": "English", "unit": null},
+      {"name": "Format", "value": "Paperback", "unit": null}
+    ]
+  }
+]

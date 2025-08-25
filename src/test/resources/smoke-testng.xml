@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Smoke Test Suite" 
+       parallel="methods" 
+       thread-count="5" 
+       data-provider-thread-count="2"
+       verbose="1"
+       preserve-order="false">
+    
+    <parameter name="environment" value="dev"/>
+    <parameter name="parallelExecution" value="true"/>
+    <parameter name="testType" value="smoke"/>
+    
+    <listeners>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+        <listener class-name="com.automation.base.TestListener"/>
+    </listeners>
+    
+    <test name="Critical Path Smoke Tests" 
+          parallel="methods" 
+          thread-count="5"
+          preserve-order="false">
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.automation.integration.UserApiTests">
+                <methods>
+                    <include name="testUserAuthentication"/>
+                    <include name="testCreateUser"/>
+                    <include name="testGetUserById"/>
+                </methods>
+            </class>
+            <class name="com.automation.integration.ProductApiTests">
+                <methods>
+                    <include name="testCreateProduct"/>
+                    <include name="testGetProductById"/>
+                </methods>
+            </class>
+            <class name="com.automation.integration.ApiChainingTests">
+                <methods>
+                    <include name="testCompleteUserRegistrationWorkflow"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    
+</suite>

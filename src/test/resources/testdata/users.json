@@ -1,0 +1,82 @@
+[
+  {
+    "username": "john.doe",
+    "email": "john.doe@example.com",
+    "firstName": "John",
+    "lastName": "Doe",
+    "phone": "+1234567890",
+    "isActive": true,
+    "roles": ["USER", "CUSTOMER"],
+    "address": {
+      "street": "123 Main Street",
+      "city": "New York",
+      "state": "NY",
+      "zipCode": "10001",
+      "country": "US"
+    }
+  },
+  {
+    "username": "jane.smith",
+    "email": "jane.smith@example.com",
+    "firstName": "Jane",
+    "lastName": "Smith",
+    "phone": "+1234567891",
+    "isActive": true,
+    "roles": ["USER", "CUSTOMER", "PREMIUM"],
+    "address": {
+      "street": "456 Oak Avenue",
+      "city": "Los Angeles",
+      "state": "CA",
+      "zipCode": "90210",
+      "country": "US"
+    }
+  },
+  {
+    "username": "bob.wilson",
+    "email": "bob.wilson@example.com",
+    "firstName": "Bob",
+    "lastName": "Wilson",
+    "phone": "+1234567892",
+    "isActive": false,
+    "roles": ["USER"],
+    "address": {
+      "street": "789 Pine Road",
+      "city": "Chicago",
+      "state": "IL",
+      "zipCode": "60601",
+      "country": "US"
+    }
+  },
+  {
+    "username": "alice.brown",
+    "email": "alice.brown@example.com",
+    "firstName": "Alice",
+    "lastName": "Brown",
+    "phone": "+1234567893",
+    "isActive": true,
+    "roles": ["USER", "ADMIN"],
+    "address": {
+      "street": "321 Elm Street",
+      "city": "Houston",
+      "state": "TX",
+      "zipCode": "77001",
+      "country": "US"
+    }
+  },
+  {
+    "username": "charlie.davis",
+    "email": "charlie.davis@example.com",
+    "firstName": "Charlie",
+    "lastName": "Davis",
+    "phone": "+1234567894",
+    "isActive": true,
+    "roles": ["USER", "MANAGER"],
+    "address": {
+      "street": "654 Maple Drive",
+      "city": "Phoenix",
+      "state": "AZ",
+      "zipCode": "85001",
+      "country": "US"
+    }
+  }
+]
